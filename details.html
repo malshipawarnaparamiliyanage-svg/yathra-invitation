@@ -1,72 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>යාත්‍රා | Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #100e0d; color: #f8f0e4; font-family: 'Montserrat', sans-serif; min-height: 100vh; }
-    .invitation {
-      min-height: 100vh; min-height: 100svh; padding: 35px 20px; display: flex;
-      align-items: center; justify-content: center;
-      background: linear-gradient(rgba(13,10,9,.75), rgba(13,10,9,.82)),
-      url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=90') center/cover fixed;
-    }
-    .invitation-inner { width: 100%; max-width: 760px; padding: clamp(35px, 7vw, 75px) 25px; text-align: center; border: 1px solid rgba(224,190,135,.65); outline: 1px solid rgba(224,190,135,.18); outline-offset: 8px; background: rgba(17,13,12,.68); animation: reveal 1.3s ease both; }
-    .small-title { font-size: 10px; text-transform: uppercase; letter-spacing: 5px; color: #e6c38e; margin-bottom: 22px; }
-    .guest-greeting { font-family: 'Cormorant Garamond', serif; font-size: clamp(23px, 4vw, 32px); color: #f3e9dc; margin: 0 auto 25px; line-height: 1.35; }
-    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(65px, 12vw, 105px); line-height: 1; font-weight: 500; color: #f1d4a6; margin-bottom: 25px; }
-    .message { font-family: 'Cormorant Garamond', serif; font-size: clamp(21px, 4vw, 29px); line-height: 1.5; max-width: 570px; margin: 0 auto 35px; color: #f3e9dc; }
-    .divider { width: 65px; height: 1px; background: #d9b77f; margin: 0 auto 32px; }
-    .details { display: flex; justify-content: center; gap: clamp(25px, 7vw, 65px); flex-wrap: wrap; margin-bottom: 35px; }
-    .detail-item p:first-child { color: #dcb982; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
-    .detail-item p:last-child { font-family: 'Cormorant Garamond', serif; font-size: 24px; }
-    .closing { font-family: 'Cormorant Garamond', serif; font-size: 23px; margin-bottom: 9px; color: #e8c895; }
-    .inviter { font-size: 13px; line-height: 1.9; color: #eee4d7; letter-spacing: 1px; }
-    .back { display: inline-block; margin-top: 35px; color: #dcb982; text-decoration: none; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; transition: .3s; }
-    .back:hover { color: white; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(35px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @media (max-width: 600px) { .invitation { padding: 25px 18px; } .details { gap: 25px 35px; } .detail-item { min-width: 100px; } .invitation-inner { padding: 45px 18px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>යාත්‍රා | Official Invitation</title>
+<style>
+:root{--black:#080808;--gold:#d6b56d;--gold2:#f2dfaa;--ink:#2b2418}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080808;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{min-height:100svh;padding:30px 16px 42px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#292216 0%,#100e0a 48%,#050505 100%)}
+.wrap{width:min(820px,100%);animation:arrive .9s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.card{position:relative;background:linear-gradient(145deg,#0b0a08,#17130d 52%,#090807);border:1px solid #a8874b;padding:clamp(30px,6vw,68px) clamp(22px,7vw,82px);text-align:center;box-shadow:0 25px 65px #000b;overflow:hidden}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #9e7d43;pointer-events:none}
+.card:after{content:"";position:absolute;inset:19px;border:1px solid #9e7d4340;pointer-events:none}
+.content{position:relative;z-index:1}
+.topline{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#c5ae7c}
+h1{font-size:clamp(45px,8vw,76px);font-weight:400;letter-spacing:.07em;color:var(--gold2);margin:18px 0 5px}
+.event{font:clamp(11px,1.8vw,14px) Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#eee1c1}
+.ornament{display:flex;align-items:center;justify-content:center;gap:13px;margin:26px auto;color:var(--gold);font-size:17px}
+.ornament:before,.ornament:after{content:"";width:min(110px,20vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:rotate(180deg)}
+.invite-text{font-size:clamp(14px,2vw,17px);line-height:1.8;color:#e6dfd0;max-width:570px;margin:0 auto}
+.guest{font-size:clamp(18px,2.8vw,24px);color:var(--gold2);margin:18px 0 22px;font-style:italic}
+.details{display:flex;justify-content:center;gap:0;margin:30px auto 26px;max-width:620px;border-top:1px solid #9e7d4370;border-bottom:1px solid #9e7d4370;padding:19px 0}
+.detail{flex:1;padding:0 12px}
+.detail+.detail{border-left:1px solid #9e7d4370}
+.detail-label{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#bba36d;margin-bottom:8px}
+.detail-value{font-size:clamp(14px,2vw,17px);color:#f4e8c9;line-height:1.45}
+.closing{font-size:15px;line-height:1.7;color:#e6dfd0;margin-top:18px}
+.signature{color:var(--gold2);font-size:18px;margin-top:7px}
+.back-link{display:inline-block;margin-top:26px;color:#c6ad78;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #9e7d4380;padding-bottom:5px}
+.back-link:hover{color:#fff}
+@media(max-width:560px){body{padding:16px 10px 26px}.card{padding:34px 23px}.card:before{inset:8px}.card:after{inset:14px}.details{flex-direction:column;gap:16px;padding:18px 0}.detail{padding:0}.detail+.detail{border-left:0;border-top:1px solid #9e7d4370;padding-top:15px}.topline{letter-spacing:.16em;font-size:9px}.invite-text{line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.wrap{animation:none}}
+</style>
 </head>
 <body>
-  <main class="invitation">
-    <section class="invitation-inner">
-      <p class="small-title">You Are Cordially Invited</p>
-      <p class="guest-greeting" id="guestGreeting" hidden></p>
+<main class="wrap">
+  <article class="card">
+    <div class="content">
+      <div class="topline">The IT Department of ATI Kurunegala</div>
       <h1>යාත්‍රා</h1>
-      <p class="message">
-        It would be our pleasure to have you with us
-        as we come together to celebrate a special occasion
-        filled with music, joy and beautiful memories.
-      </p>
-      <div class="divider"></div>
+      <div class="event">Drama &amp; Music Event</div>
+      <div class="ornament">✦</div>
+      <p class="invite-text">The IT Department of ATI Kurunegala cordially invites you to grace the occasion of</p>
+      <div class="guest" id="guestLine">Dear Guest,</div>
+      <p class="invite-text">and be a part of this special celebration of drama and music.</p>
       <div class="details">
-        <div class="detail-item"><p>Date</p><p>18 February 2027</p></div>
-        <div class="detail-item"><p>Time</p><p>To Be Announced</p></div>
-        <div class="detail-item"><p>Venue</p><p>Auditorium</p></div>
+        <div class="detail"><div class="detail-label">Date</div><div class="detail-value">Sunday<br>17 January 2027</div></div>
+        <div class="detail"><div class="detail-label">Time</div><div class="detail-value">12:30 PM</div></div>
+        <div class="detail"><div class="detail-label">Venue</div><div class="detail-value">Auditorium<br>ATI Kurunegala</div></div>
       </div>
-      <div class="divider"></div>
-      <p class="closing">With Best Wishes</p>
-      <p class="inviter">Mrs. Nayomi Gamlath<br>IT Department</p>
-      <a href="index.html" class="back" id="backLink">← Back to Welcome</a>
-    </section>
-  </main>
-  <script>
-    // The name is supplied by the guest-specific link generated from the Excel list.
-    const params = new URLSearchParams(window.location.search);
-    const guestName = params.get('guest');
-    const greeting = document.getElementById('guestGreeting');
-    if (guestName) {
-      greeting.textContent = 'Dear ' + guestName;
-      greeting.hidden = false;
-      document.getElementById('backLink').href = 'index.html?guest=' + encodeURIComponent(guestName);
-    }
-  </script>
+      <div class="closing">We look forward to your gracious presence.</div>
+      <div class="signature">With compliments,<br>IT Department<br>ATI Kurunegala</div>
+      <a class="back-link" href="index.html" id="backLink">← Back to cover</a>
+    </div>
+  </article>
+</main>
+<script>
+const params = new URLSearchParams(window.location.search);
+const guest = (params.get('guest') || '').trim();
+const title = (params.get('title') || '').trim();
+const line = document.getElementById('guestLine');
+if (guest) line.textContent = 'Dear ' + (title ? title + ' ' : '') + guest + ',';
+const back = new URL('index.html', window.location.href);
+if (guest) back.searchParams.set('guest', guest);
+if (title) back.searchParams.set('title', title);
+document.getElementById('backLink').href = back.toString();
+</script>
 </body>
 </html>
