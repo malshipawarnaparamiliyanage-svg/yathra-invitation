@@ -1,212 +1,46 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>යාත්‍රා | A Special Invitation</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: #100e0d;
-      color: #fff;
-      overflow: hidden;
-    }
-
+    body { font-family: 'Montserrat', sans-serif; background: #100e0d; color: #fff; overflow: hidden; }
     .screen {
-      min-height: 100vh;
-      min-height: 100svh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 25px;
-      background:
-        linear-gradient(rgba(10,8,8,.48), rgba(10,8,8,.78)),
-        url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=90')
-        center/cover no-repeat;
+      min-height: 100vh; min-height: 100svh; position: relative; display: flex;
+      align-items: center; justify-content: center; text-align: center; padding: 25px;
+      background: linear-gradient(rgba(10,8,8,.48), rgba(10,8,8,.78)),
+      url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=90') center/cover no-repeat;
     }
-
-    .screen::after {
-      content: "";
-      position: absolute;
-      inset: 15px;
-      border: 1px solid rgba(232,197,137,.45);
-      pointer-events: none;
-    }
-
-    .content {
-      position: relative;
-      z-index: 2;
-      max-width: 850px;
-      animation: appear 1.2s ease both;
-    }
-
-    .eyebrow {
-      color: #e7c58d;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      font-size: 11px;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(65px, 13vw, 125px);
-      font-weight: 500;
-      color: #f3d7a8;
-      line-height: 1;
-      margin-bottom: 22px;
-    }
-
-    .subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(19px, 3vw, 27px);
-      letter-spacing: 1px;
-      color: #f4eee5;
-      margin-bottom: 42px;
-    }
-
-    button, .continue-link {
-      display: inline-block;
-      padding: 15px 35px;
-      border: 1px solid #dfbd83;
-      background: rgba(20,16,13,.35);
-      color: #f5d9aa;
-      text-decoration: none;
-      letter-spacing: 3px;
-      font-size: 11px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: .35s ease;
-    }
-
-    button:hover, .continue-link:hover {
-      background: #dfbd83;
-      color: #17110c;
-      transform: translateY(-3px);
-    }
-
-    .slideshow {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      background: #100e0d;
-      overflow: hidden;
-    }
-
-    .slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1.2s ease;
-      background-size: cover;
-      background-position: center;
-    }
-
+    .screen::after { content: ""; position: absolute; inset: 15px; border: 1px solid rgba(232,197,137,.45); pointer-events: none; }
+    .content { position: relative; z-index: 2; max-width: 850px; animation: appear 1.2s ease both; }
+    .eyebrow { color: #e7c58d; letter-spacing: 5px; text-transform: uppercase; font-size: 11px; margin-bottom: 25px; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(65px, 13vw, 125px); font-weight: 500; color: #f3d7a8; line-height: 1; margin-bottom: 22px; }
+    .subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(19px, 3vw, 27px); letter-spacing: 1px; color: #f4eee5; margin-bottom: 42px; }
+    button, .continue-link { display: inline-block; padding: 15px 35px; border: 1px solid #dfbd83; background: rgba(20,16,13,.35); color: #f5d9aa; text-decoration: none; letter-spacing: 3px; font-size: 11px; text-transform: uppercase; cursor: pointer; transition: .35s ease; }
+    button:hover, .continue-link:hover { background: #dfbd83; color: #17110c; transform: translateY(-3px); }
+    .slideshow { display: none; position: fixed; inset: 0; z-index: 5; background: #100e0d; overflow: hidden; }
+    .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; background-size: cover; background-position: center; }
     .slide.active { opacity: 1; }
-
-    .slide::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.18), rgba(0,0,0,.55));
-    }
-
-    .slide-text {
-      position: absolute;
-      z-index: 2;
-      top: 50%;
-      left: 50%;
-      width: 88%;
-      max-width: 850px;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      opacity: 0;
-      transition: opacity 1s ease, transform 1s ease;
-    }
-
-    .slide.active .slide-text {
-      opacity: 1;
-      transform: translate(-50%, -50%);
-    }
-
-    .slide-text p {
-      color: #e9c993;
-      font-size: 11px;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    .slide-text h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(38px, 8vw, 75px);
-      font-weight: 400;
-      line-height: 1.1;
-      text-shadow: 0 3px 20px #000;
-    }
-
-    .slide-count {
-      position: absolute;
-      z-index: 3;
-      bottom: 35px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #e9d5b4;
-      font-size: 11px;
-      letter-spacing: 4px;
-    }
-
-    .progress {
-      position: absolute;
-      z-index: 3;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0;
-      background: #e4c18a;
-    }
-
-    .last-slide-button {
-      margin-top: 35px;
-      display: none;
-    }
-
+    .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.18), rgba(0,0,0,.55)); }
+    .slide-text { position: absolute; z-index: 2; top: 50%; left: 50%; width: 88%; max-width: 850px; transform: translate(-50%, -50%); text-align: center; opacity: 0; transition: opacity 1s ease, transform 1s ease; }
+    .slide.active .slide-text { opacity: 1; transform: translate(-50%, -50%); }
+    .slide-text p { color: #e9c993; font-size: 11px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 22px; }
+    .slide-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 8vw, 75px); font-weight: 400; line-height: 1.1; text-shadow: 0 3px 20px #000; }
+    .slide-count { position: absolute; z-index: 3; bottom: 35px; left: 50%; transform: translateX(-50%); color: #e9d5b4; font-size: 11px; letter-spacing: 4px; }
+    .progress { position: absolute; z-index: 3; top: 0; left: 0; height: 3px; width: 0; background: #e4c18a; }
+    .last-slide-button { margin-top: 35px; display: none; }
     .last-slide-button.show { display: inline-block; }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(25px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 600px) {
-      .screen::after { inset: 9px; }
-      .eyebrow { letter-spacing: 3px; }
-      .slide-text p { letter-spacing: 3px; }
-      .slide-count { bottom: 25px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
+    @keyframes appear { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) { .screen::after { inset: 9px; } .eyebrow { letter-spacing: 3px; } .slide-text p { letter-spacing: 3px; } .slide-count { bottom: 25px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
 </head>
-
 <body>
-
   <main class="screen" id="welcome">
     <div class="content">
       <p class="eyebrow">A Special Invitation</p>
@@ -215,84 +49,59 @@
       <button onclick="startSlideshow()">Open Invitation</button>
     </div>
   </main>
-
   <section class="slideshow" id="slideshow">
     <div class="progress" id="progress"></div>
-
-    <div class="slide active"
-      style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=90')">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=90')">
+      <div class="slide-text"><p>An Invitation to Remember</p><h2>Some moments become beautiful memories.</h2></div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=2000&q=90')">
+      <div class="slide-text"><p>Music Brings Us Together</p><h2>Where every moment finds its melody.</h2></div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=90')">
       <div class="slide-text">
-        <p>An Invitation to Remember</p>
-        <h2>Some moments become beautiful memories.</h2>
+        <p>A Special Occasion</p><h2>And now, you are part of the journey.</h2>
+        <a href="details.html" class="continue-link last-slide-button" id="continueBtn">Continue to Invitation</a>
       </div>
     </div>
-
-    <div class="slide"
-      style="background-image:url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=2000&q=90')">
-      <div class="slide-text">
-        <p>Music Brings Us Together</p>
-        <h2>Where every moment finds its melody.</h2>
-      </div>
-    </div>
-
-    <div class="slide"
-      style="background-image:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=90')">
-      <div class="slide-text">
-        <p>A Special Occasion</p>
-        <h2>And now, you are part of the journey.</h2>
-        <a href="details.html" class="continue-link last-slide-button" id="continueBtn">
-          Continue to Invitation
-        </a>
-      </div>
-    </div>
-
     <div class="slide-count" id="slideCount">01 / 03</div>
   </section>
-
   <script>
+    // Read the invited guest's name from the personalized link.
+    const guestName = new URLSearchParams(window.location.search).get('guest') || '';
     const slides = document.querySelectorAll('.slide');
     const slideshow = document.getElementById('slideshow');
     const welcome = document.getElementById('welcome');
     const slideCount = document.getElementById('slideCount');
     const progress = document.getElementById('progress');
     const continueBtn = document.getElementById('continueBtn');
-
+    if (guestName) {
+      continueBtn.href = 'details.html?guest=' + encodeURIComponent(guestName);
+    }
     let currentSlide = 0;
     let slideTimer;
-
     function startSlideshow() {
       welcome.style.display = 'none';
       slideshow.style.display = 'block';
       showSlide(0);
     }
-
     function showSlide(index) {
       slides.forEach(slide => slide.classList.remove('active'));
       slides[index].classList.add('active');
-
       currentSlide = index;
-      slideCount.textContent =
-        `0${index + 1} / 0${slides.length}`;
-
+      slideCount.textContent = `0${index + 1} / 0${slides.length}`;
       progress.style.transition = 'none';
       progress.style.width = '0%';
-
       requestAnimationFrame(() => {
         progress.style.transition = 'width 3.8s linear';
         progress.style.width = '100%';
       });
-
       if (index === slides.length - 1) {
         continueBtn.classList.add('show');
         return;
       }
-
       clearTimeout(slideTimer);
-      slideTimer = setTimeout(() => {
-        showSlide(index + 1);
-      }, 3800);
+      slideTimer = setTimeout(() => showSlide(index + 1), 3800);
     }
   </script>
-
 </body>
 </html>
